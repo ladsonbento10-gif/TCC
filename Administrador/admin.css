@@ -187,17 +187,7 @@ body {
     justify-content: center;
 }
 
-@media (max-width: 760px) {
-    .sidebar {
-        width: 78px;
-        min-width: 78px;
-    }
-
-    .sidebar:not(.collapsed) {
-        width: 240px;
-        min-width: 240px;
-    }
-}
+/* (o comportamento do menu em telas pequenas está em responsivo.css) */
 
 /* =========================
    ÁREA PRINCIPAL

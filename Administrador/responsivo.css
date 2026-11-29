@@ -1,0 +1,161 @@
+/* =====================================================================
+   responsivo.css — adapta TODA a área do administrador a qualquer tela
+   (celular, tablet, notebook e desktop).
+   Carregar por ÚLTIMO em cada página do admin, depois do CSS da própria página.
+
+   Faixas usadas:
+     até 600px   celular
+     até 850px   celular grande / tablet em pé (menu vira gaveta)
+     até 1100px  tablet deitado / notebook pequeno
+     acima       notebook e desktop
+   ===================================================================== */
+
+/* ---------- base: nunca deixar a página "andar" para o lado ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, svg, canvas, video { max-width: 100%; }
+.main-content, .content-body, .panel { min-width: 0; }
+fieldset { min-width: 0; }                       /* o fieldset do navegador não encolhe sozinho */
+.form-grid > *, .est-campos > * { min-width: 0; }
+input, select, textarea { max-width: 100%; }
+
+/* A página NUNCA rola para o lado. Se rolasse, o cabeçalho e o botão ☰ sairiam da tela.
+   (o que for largo demais — tabelas — rola dentro do próprio cartão) */
+.main-content { overflow-x: hidden; }
+
+/* listas de atividades: textos longos quebram linha em vez de empurrar a página */
+.activity-list li { flex-wrap: wrap; }
+.activity-details { min-width: 0; overflow-wrap: anywhere; }
+.activity-time { white-space: normal; }
+.panel-header h3, .card-info, .card-info * { overflow-wrap: anywhere; }
+.card { min-width: 0; }
+
+/* Barra de endereço do celular: 100vh engana, 100dvh é a altura real visível */
+body, .main-content, .sidebar { height: 100vh; height: 100dvh; }
+
+/* ---------- fundo escuro atrás do menu-gaveta (criado pelo admin_menu.js) ---------- */
+.menu-fundo {
+    position: fixed; inset: 0; z-index: 19;
+    background: rgba(6, 30, 15, .55);
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s ease;
+}
+.menu-fundo.visivel { opacity: 1; pointer-events: auto; }
+
+/* ---------- tabelas: rolam para o lado dentro do próprio cartão ---------- */
+.tabela-scroll, .table-responsive, .table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+}
+.tabela-scroll table, .table-responsive table { min-width: 560px; }
+
+/* ---------- até 1100px: tablet deitado / notebook pequeno ---------- */
+@media (max-width: 1100px) {
+    .content-body { padding: 20px; }
+    .grid-2-col { grid-template-columns: 1fr; }
+}
+
+/* ---------- até 850px: tablet em pé e celular — menu vira gaveta ---------- */
+@media (max-width: 850px) {
+    .sidebar {
+        position: fixed; top: 0; left: 0;
+        width: min(280px, 82vw); min-width: 0;
+        transform: translateX(-105%);
+        transition: transform .25s ease;
+        z-index: 20;
+        overflow-y: auto;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    .sidebar.active { transform: translateX(0); box-shadow: 8px 0 28px rgba(0,0,0,.28); }
+    body.menu-aberto { overflow: hidden; }
+
+    .main-content { width: 100%; }
+    .top-header { padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); }
+    .menu-toggle { width: 44px; height: 44px; font-size: 1.25rem; }   /* alvo de toque confortável */
+    .menu li a { padding-top: 13px; padding-bottom: 13px; }          /* itens do menu mais fáceis de tocar */
+}
+
+/* ---------- até 600px: celular ---------- */
+@media (max-width: 600px) {
+    .content-body { padding: 14px; }
+    .welcome-banner h2, .content-body h2 { font-size: 1.2rem; }
+
+    /* cabeçalho: menu | título | ações */
+    .top-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .header-title h1 { font-size: 1.05rem; }
+    .header-actions { gap: 6px; }
+    .user-profile span, .user-btn span, .user-btn .fa-chevron-down { display: none; }
+
+    /* cabeçalhos de painéis (título + botão/seleção) quebram linha em vez de cortar */
+    .panel-header { flex-wrap: wrap; gap: 8px; }
+    .panel-header h3 { font-size: .85rem; }
+    .panel { padding-left: 14px; padding-right: 14px; }
+
+    /* barras de busca e filtros ocupam a largura toda e empilham */
+    .barra-ferramentas, .fin-filtros { flex-direction: column; align-items: stretch; }
+    .barra-ferramentas > *, .fin-filtros > * { width: 100%; max-width: none; }
+    .barra-ferramentas input[type=search], .fin-filtros input[type=search] { flex: 1 1 auto; min-width: 0; max-width: none; }
+    .fin-abas { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+    .fin-aba { white-space: nowrap; }
+    .fin-data { width: 100%; justify-content: space-between; }
+    .btn-auto { width: 100%; }
+
+    /* campos de formulário: 16px evita o "zoom" automático do iPhone ao tocar */
+    input, select, textarea { font-size: 16px; min-height: 44px; }
+    button, .btn-primario, .btn-secundario { min-height: 44px; }
+
+    /* modais ocupam a tela quase toda */
+    .modal-box, .modal-largo, .est-modal-largo { width: calc(100vw - 20px); max-width: none; max-height: 94dvh; }
+    .modal-body, .est-modal-corpo { padding: 14px; }
+    .form-grid, .est-campos { grid-template-columns: 1fr; }
+
+    /* menus suspensos (sino e usuário): ficam fixos logo abaixo do cabeçalho, com 10px de folga
+       dos dois lados — assim nunca saem pela esquerda ou pela direita da tela */
+    .dropdown, .notif-dropdown {
+        position: fixed; top: 64px; left: 10px; right: 10px;
+        width: auto; max-width: none;
+        max-height: calc(100dvh - 80px); overflow-y: auto;
+    }
+
+    /* gráficos com altura menor */
+    .chart-container { min-height: 220px; }
+
+    /* abas do estoque: grade 2x2, todas visíveis (nada cortado nem rolando) */
+    .abas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; overflow: visible; padding-bottom: 0; }
+    .aba { white-space: normal; justify-content: center; text-align: center; padding: 10px 8px; font-size: .82rem; line-height: 1.2; min-width: 0; }
+
+    /* tabelas: letra um pouco menor para caber mais */
+    .tabela-scroll table, .table-responsive table { font-size: .8rem; }
+}
+
+/* ---------- celulares muito estreitos (320–360px) ---------- */
+@media (max-width: 360px) {
+    .content-body { padding: 10px; }
+    .cards-grid, .fin-resumo { grid-template-columns: 1fr; }
+}
+
+/* ---------- celular deitado (pouca altura) ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+    .top-header { min-height: 52px; padding-top: 6px; padding-bottom: 6px; }
+    .modal-box { max-height: 98dvh; }
+}
+
+/* ---------- telas grandes: não deixa o conteúdo esticar demais ---------- */
+@media (min-width: 1600px) {
+    .content-body { max-width: 1500px; margin-inline: auto; width: 100%; }
+}
+
+/* ---------- quem prefere menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .sidebar, .menu-fundo { transition: none; }
+}
+
+/* ---------- página Clientes: barra "mostrar N por página + busca" ---------- */
+.clientes-toolbar { flex-wrap: wrap; gap: 10px; }
+.clientes-toolbar input { min-width: 0; max-width: 100%; }
+@media (max-width: 600px) {
+    .clientes-toolbar > * { width: 100%; }
+    .clientes-toolbar input { width: 100%; }
+}

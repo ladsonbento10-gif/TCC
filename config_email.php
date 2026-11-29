@@ -11,13 +11,12 @@
 //   'smtp_seguranca' => 'tls',                  // 'tls' (porta 587) ou 'ssl' (porta 465)
 //   'smtp_usuario'   => 'seuemail@gmail.com',
 //   'smtp_senha'     => 'senha-de-app',         // no Gmail: crie uma "Senha de app" na conta Google
-    return [
-        'smtp_host'       => '',
-        'smtp_porta'      => 587,
-        'smtp_seguranca'  => 'tls',
-        'smtp_usuario'    => '',
-        'smtp_senha'      => '',
-        'remetente_email' => 'nao-responda@klpnunes.com.br',
-        'remetente_nome'  => 'Mercado KLP.NUNES',
-    ];
-?>
+return [
+    'smtp_host'       => '',
+    'smtp_porta'      => 587,
+    'smtp_seguranca'  => 'tls',
+    'smtp_usuario'    => '',
+    'smtp_senha'      => '',
+    'remetente_email' => 'nao-responda@klpnunes.com.br',
+    'remetente_nome'  => 'Mercado KLP.NUNES',
+];

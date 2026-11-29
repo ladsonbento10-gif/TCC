@@ -27,6 +27,7 @@ body {
     font-family: 'Inter', sans-serif;
     background: var(--fundo);
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: stretch;
     color: var(--texto);
@@ -37,6 +38,7 @@ body {
     display: flex;
     width: 100%;
     min-height: 100vh;
+    min-height: 100dvh;
 }
 
 /* Painel esquerdo */
@@ -332,4 +334,10 @@ input:focus {
 @media (max-width: 480px) {
     .painel-direito { padding: 36px 20px; }
     .form-header h2 { font-size: 24px; }
+}
+
+/* ---- celular: campos com 16px (evita o zoom automático do iPhone) e alvos de toque maiores ---- */
+@media (max-width: 600px) {
+    input, select, textarea { font-size: 16px; }
+    button, .btn, [type=submit] { min-height: 44px; }
 }

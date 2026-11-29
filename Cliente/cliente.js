@@ -620,7 +620,7 @@
         ];
     }
     function linhaTempoHtml(p) {
-        if (["Cancelado", "Estornado"].includes(p.status_venda)) return "";
+        if (["Cancelado", "Estornado"].includes(p.status_venda)) return '<div class="aviso atencao">❌ Este pedido foi cancelado pela loja. Se você já pagou, entre em contato para o estorno.</div>';
         return `<div class="linha-tempo" aria-label="Andamento do pedido">${etapas(p).map((e) => `<div class="etapa ${e.e}">${esc(e.t)}</div>`).join("")}</div>`;
     }
     function itensTabela(p) {
@@ -669,7 +669,7 @@
                 : `<div class="aviso atencao">✉️ Não conseguimos enviar o e-mail agora. O comprovante completo está abaixo e em <strong>Meus pedidos</strong>.</div>`;
         }
         main().innerHTML = `<section class="sucesso"><h1>✅ Pedido #${p.id} realizado!</h1>
-            <p>${p.status_venda === "Pago" ? "Pagamento aprovado. Já estamos separando seus produtos." : p.status_venda === "Pagar na entrega" ? "Pague em dinheiro ao receber." : "Falta só o pagamento para liberarmos o pedido."}</p></section>
+            <p>${p.status_venda === "Pago" ? "Pagamento aprovado. Já estamos separando seus produtos." : ["Cancelado", "Estornado"].includes(p.status_venda) ? "Este pedido foi cancelado." : p.status_venda === "Pagar na entrega" ? "Pague em dinheiro ao receber." : "Falta só o pagamento para liberarmos o pedido."}</p></section>
             ${aviso}${pagamentoPendenteHtml(p)}
             <section class="caixa"><h2>Comprovante da compra ${chipStatus(p.status_venda)}</h2>${linhaTempoHtml(p)}${itensTabela(p)}${entregaHtml(p)}
             <div class="acoes-linha"><a class="btn-pri" style="width:auto;padding:11px 24px;margin:0" href="#inicio">Continuar comprando</a>

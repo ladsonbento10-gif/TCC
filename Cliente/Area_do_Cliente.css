@@ -18,7 +18,7 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { font-family: 'Poppins', Arial, sans-serif; background: var(--fundo); color: var(--texto); min-height: 100vh; display: flex; flex-direction: column; }
+body { font-family: 'Poppins', Arial, sans-serif; background: var(--fundo); color: var(--texto); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 body.sem-rolagem { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
@@ -273,4 +273,40 @@ details.det summary { cursor: pointer; color: var(--verde-med); font-weight: 600
     body { background: #fff; }
     .sucesso { background: #fff; color: #000; border: 1px solid #000; }
     .sucesso p { color: #000; }
+}
+
+/* ---- celular: campos com 16px (evita o zoom automático do iPhone) e alvos de toque maiores ---- */
+@media (max-width: 600px) {
+    input, select, textarea { font-size: 16px; }
+    button, .btn, [type=submit] { min-height: 44px; }
+}
+.gaveta { height: 100vh; height: 100dvh; }                 /* gaveta do carrinho na altura real visível */
+@media (max-width: 720px) { .cab-btn, .carrinho-btn { min-height: 44px; min-width: 44px; } }
+
+/* ---- celular: logo + perfil + carrinho sempre na MESMA linha (a busca desce para a linha de baixo) ---- */
+@media (max-width: 720px) {
+    .cab { flex-wrap: wrap; align-items: center; gap: 8px 6px; }
+    .marca { flex: 0 1 auto; min-width: 0; gap: 6px; }
+    .marca i { font-size: 1.35rem; }
+    .marca-txt { font-size: 1.02rem; white-space: nowrap; }
+    .marca-txt small { font-size: .5rem; letter-spacing: 1.4px; }
+    .cab-acoes { flex: 0 0 auto; flex-wrap: nowrap; gap: 4px; margin-left: auto; }
+    .cab-btn { padding: 6px 6px; gap: 4px; }
+    .cab-btn > i:first-child { font-size: 1.35rem; }
+    .carrinho-btn { padding: 6px 10px; gap: 6px; font-size: .78rem; white-space: nowrap; }
+    .carrinho-btn > i:first-child { font-size: 1.05rem; }
+    .carrinho-btn .badge { min-width: 20px; height: 20px; font-size: .7rem; padding: 0 5px; }
+}
+@media (max-width: 340px) {
+    .marca i { display: none; }
+}
+
+/* ---- banner: as bolinhas ganham espaço próprio embaixo (não cobrem mais o botão) ---- */
+.slide { padding-bottom: 46px; }
+.pontos { align-items: center; }
+.pontos button { min-height: 10px; min-width: 10px; height: 10px; }
+.pontos button.ativo { min-width: 26px; }
+@media (max-width: 720px) {
+    .slide { padding-bottom: 44px; }
+    .btn-claro { white-space: nowrap; }
 }

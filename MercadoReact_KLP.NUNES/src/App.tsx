@@ -56,7 +56,7 @@ function Background() {
 function Header({ onBack, showBack }: { onBack?: () => void; showBack?: boolean }) {
   return (
     <>
-    <header style={{
+    <header className={showBack ? 'cabecalho com-voltar' : 'cabecalho'} style={{
       position: 'relative', zIndex: 10, width: '100%',
       padding: '18px 20px',
       background: 'rgba(0, 35, 15, 0.92)',
@@ -75,6 +75,7 @@ function Header({ onBack, showBack }: { onBack?: () => void; showBack?: boolean 
         <button
           onClick={onBack}
           aria-label="Voltar"
+          className="voltar-btn"
           style={{
             position: 'absolute',
             left: '20px',
@@ -89,7 +90,7 @@ function Header({ onBack, showBack }: { onBack?: () => void; showBack?: boolean 
           ←
         </button>
       )}
-      <span style={{ fontSize: '22px' }}>🛒</span>
+      <span className="emoji-logo" style={{ fontSize: '22px' }}>🛒</span>
       <span>Sistema de Gerenciamento de Mercado — KLP.NUNES</span>
     </header>
     </>
@@ -123,7 +124,6 @@ function Footer() {
 }
 
 const pageStyle = {
-  minHeight: '100vh',
   display: 'flex' as const,
   flexDirection: 'column' as const,
   background: 'linear-gradient(150deg, #0c4f26 0%, #157a3d 35%, #157a3d 65%, #1f9c50 100%)',
@@ -139,7 +139,7 @@ function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
 
   return (
     <>
-    <div style={pageStyle}>
+    <div className="pagina" style={pageStyle}>
       <Background />
       <Header />
       <main style={{
@@ -152,7 +152,7 @@ function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
         alignItems: 'center',
         padding: '30px 20px',
       }}>
-        <div style={{
+        <div className="cartao" style={{
           position: 'relative',
           zIndex: 6,
           width: '100%',
@@ -297,11 +297,11 @@ function CadastroPage({ onBack }: { onBack: () => void }) {
 
   return (
     <>
-    <div style={pageStyle}>
+    <div className="pagina" style={pageStyle}>
       <Background />
       <Header onBack={onBack} showBack />
       <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 24px', zIndex: 10, position: 'relative' }}>
-        <div style={{
+        <div className="cartao" style={{
           background: 'rgba(229,245,234, 0.92)',
           backdropFilter: 'blur(20px)',
           borderRadius: '28px',
@@ -343,7 +343,7 @@ function CadastroPage({ onBack }: { onBack: () => void }) {
               {field('nome', 'Nome Completo', 'text', 'Ex: João da Silva')}
               {field('email', 'E-mail', 'email', 'seuemail@exemplo.com')}
 
-              <div style={{ display: 'flex', gap: '12px' }}>
+              <div className="linha-campos" style={{ display: 'flex', gap: '12px' }}>
                 <div style={{ flex: 1 }}>{field('cpf', 'CPF', 'text', '000.000.000-00')}</div>
                 <div style={{ flex: 1 }}>{field('telefone', 'Telefone', 'tel', '(00) 90000-0000')}</div>
               </div>
@@ -433,11 +433,11 @@ function LoginPage({ type, onBack }: { type: 'admin' | 'cliente'; onBack: () => 
 
   return (
     <>
-    <div style={pageStyle}>
+    <div className="pagina" style={pageStyle}>
       <Background />
       <Header onBack={onBack} showBack />
       <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '48px 24px', zIndex: 10, position: 'relative' }}>
-        <div style={{
+        <div className="cartao" style={{
           background: 'rgba(229,245,234, 0.92)',
           backdropFilter: 'blur(20px)',
           borderRadius: '28px',

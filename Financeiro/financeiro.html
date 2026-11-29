@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financeiro - Mercado KLP.NUNES</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../Administrador/admin.css?v=3">
+    <link rel="stylesheet" href="financeiro.css?v=2">
+    <link rel="stylesheet" href="../Administrador/responsivo.css?v=3">
+    <script src="../Administrador/admin_menu.js?v=3"></script>
+    <script src="financeiro.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-shopping-cart"></i>
+            <span>TCC</span>
+            <small>MERCADO KLP.NUNES</small>
+        </div>
+
+        <ul class="menu">
+            <li><a href="../Administrador/Area_do_Admin.html"><i class="fas fa-home"></i><span>Dashboard</span></a></li>
+            <li><a href="../Estoque/estoque.html#painel-categoria"><i class="fas fa-tags"></i><span>Categorias</span></a></li>
+            <li><a href="../Estoque/estoque.html#painel-marca"><i class="fas fa-copyright"></i><span>Marcas</span></a></li>
+            <li><a href="../Estoque/estoque.html#painel-produto"><i class="fas fa-box-open"></i><span>Cadastro de Produtos</span></a></li>
+            <li><a href="../Estoque/estoque.html#painel-lista"><i class="fas fa-boxes"></i><span>Lista de Produtos</span></a></li>
+            <li><a href="../Administrador/Clientes.html"><i class="fas fa-users"></i><span>Clientes</span></a></li>
+            <li><a href="../Funcionario/funcionario.html"><i class="fas fa-user-tie"></i><span>Funcionários</span></a></li>
+            <li class="active"><a href="../Financeiro/financeiro.html"><i class="fas fa-wallet"></i><span>Financeiro</span></a></li>
+            <li><a href="../Relatorio/relatorio.html"><i class="fas fa-chart-line"></i><span>Relatórios</span></a></li>
+            <li><a href="../Configuracao/configuracao.html"><i class="fas fa-cog"></i><span>Configurações</span></a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="../Administrador/logout.php" class="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Sair</span></a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+            <button id="menuToggle" class="menu-toggle" aria-label="Abrir ou fechar o menu"><i class="fas fa-bars"></i></button>
+            <div class="header-title"><h1>Financeiro</h1></div>
+            <div class="header-actions">
+                <div class="user-profile"><i class="far fa-user-circle"></i><span id="nomeAdminHeader">Administrador</span></div>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <div class="fin-resumo" id="resumo"></div>
+
+            <section class="panel">
+                <div class="fin-filtros">
+                    <div class="fin-abas" id="abas" role="tablist" aria-label="Filtrar por status">
+                        <button type="button" class="fin-aba ativa" data-status="todos">Todos</button>
+                        <button type="button" class="fin-aba" data-status="Pago">Pagos</button>
+                        <button type="button" class="fin-aba" data-status="Pendente">Pendentes</button>
+                        <button type="button" class="fin-aba" data-status="Cancelado">Cancelados</button>
+                    </div>
+                    <input type="search" id="busca" placeholder="Buscar por nº do pedido, cliente ou e-mail..." aria-label="Buscar pedido">
+                    <label class="fin-data">De <input type="date" id="de"></label>
+                    <label class="fin-data">Até <input type="date" id="ate"></label>
+                </div>
+                <div class="tabela-scroll">
+                    <table class="fin-tabela">
+                        <thead><tr><th>Pedido</th><th>Data</th><th>Cliente</th><th>Pagamento</th><th class="num">Total</th><th>Status</th><th>Ações</th></tr></thead>
+                        <tbody id="corpo"><tr><td colspan="7" class="fin-vazio">Carregando...</td></tr></tbody>
+                    </table>
+                </div>
+                <p class="fin-nota">O cliente vê o status em <strong>Meus pedidos</strong>. Ao <strong>cancelar</strong>, os produtos voltam para o estoque.</p>
+            </section>
+        </div>
+    </main>
+
+    <div class="fin-toasts" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

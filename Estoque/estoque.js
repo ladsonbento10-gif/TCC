@@ -77,8 +77,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ---------- abas ----------
     const NOMES = ["categoria", "marca", "produto", "lista"];
+    const TITULOS = { categoria: "Categorias", marca: "Marcas", produto: "Cadastro de Produtos", lista: "Lista de Produtos" };
     function abrirAba(nome) {
         if (!NOMES.includes(nome)) nome = "produto";
+        const h1 = document.querySelector(".top-header h1");
+        if (h1) h1.textContent = TITULOS[nome];
+        document.title = TITULOS[nome] + " - Mercado KLP.NUNES";
         document.querySelectorAll(".aba").forEach((a) => a.classList.toggle("ativa", a.dataset.painel === nome));
         document.querySelectorAll(".painel").forEach((p) => p.classList.toggle("ativo", p.id === "painel-" + nome));
         if (nome === "lista" && Date.now() - estado.carregadoEm > 5000) recarregarProdutos();

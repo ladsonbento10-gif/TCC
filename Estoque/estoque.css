@@ -125,7 +125,7 @@ button[disabled] { opacity: .6; cursor: wait; }
 .est-toast.ok { background: var(--primary-dark); }
 
 @media (max-width: 980px) {
-    .est-duas-colunas, .est-produto-grid { grid-template-columns: 1fr; }
+    .est-duas-colunas, .est-produto-grid { grid-template-columns: minmax(0, 1fr); }   /* minmax(0,…): a tabela larga não estica o cartão */
     .est-filtros { grid-template-columns: 1fr 1fr; }
     .est-filtros input[type=search] { grid-column: 1 / -1; }
 }

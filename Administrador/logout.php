@@ -12,7 +12,7 @@
 <body>
     <script>
         localStorage.removeItem("nomeAdmin");
-        window.location.replace("../Cliente/Pagina_de_Login_Cliente.html");
+        window.location.replace("../Mercado_TCC.html");
     </script>
 </body>
 </html>

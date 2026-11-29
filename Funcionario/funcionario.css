@@ -127,10 +127,7 @@ body {
 .sidebar.collapsed .sidebar-footer { padding: 14px 10px; }
 .sidebar.collapsed .logout-btn { justify-content: center; }
 
-@media (max-width: 760px) {
-    .sidebar { width: 78px; min-width: 78px; }
-    .sidebar:not(.collapsed) { width: 240px; min-width: 240px; }
-}
+/* menu em telas pequenas: ver Administrador/responsivo.css */
 
 /* --- ÁREA PRINCIPAL --- */
 .main-content {
@@ -193,15 +190,7 @@ body {
 .em-construcao { font-size: 0.95rem; }
 .em-construcao i { color: var(--primary); margin-right: 8px; }
 
-@media (max-width: 850px) {
-    .sidebar {
-        position: fixed;
-        left: -240px;
-        top: 0;
-        transition: left .25s ease;
-    }
-    .sidebar.active { left: 0; }
-}
+
 
 /* --- CONTAINER E TABELA DE FUNCIONÁRIOS --- */
 .content-body { padding: 24px; }

@@ -14,7 +14,7 @@ function config_padrao(): array {
         'cupom_codigo'       => 'KLP10',
         'cupom_percentual'   => '10',
         'parcelas_max'       => '6',
-        'pix_chave'          => '',
+        'pix_chave'          => '+5548991365512', // chave PIX da loja (telefone no formato +55 DDD número)
         'pix_nome'           => 'MERCADO KLP NUNES',
         'pix_cidade'         => 'TUBARAO',
     ];
@@ -27,6 +27,8 @@ function carregar_config(PDO $conn): array {
         foreach ($linhas as $k => $v) {
             if (array_key_exists($k, $cfg)) $cfg[$k] = (string) $v;
         }
+        // chave PIX nunca fica vazia: se o banco estiver em branco, vale a chave padrão da loja
+        if (trim($cfg['pix_chave']) === '') $cfg['pix_chave'] = config_padrao()['pix_chave'];
     } catch (PDOException $e) {
         // tabela ainda não criada: usa os valores padrão
     }

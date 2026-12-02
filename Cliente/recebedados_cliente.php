@@ -2,7 +2,11 @@
     session_start(); 
     include ("../conexao_tcc.php");
     
-    $login = $_POST["cpf_gmail"] ?? '';
+    $login = trim($_POST["cpf_gmail"] ?? '');
+    // Se não for e-mail, é CPF: tira ponto e traço (no banco o CPF fica só com números)
+    if (strpos($login, '@') === false) {
+        $login = preg_replace('/\D/', '', $login);
+    }
     $senha = $_POST["senha"] ?? '';
 
     if (empty($login) || empty($senha)) {

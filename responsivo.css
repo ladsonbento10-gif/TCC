@@ -159,3 +159,13 @@ body, .main-content, .sidebar { height: 100vh; height: 100dvh; }
     .clientes-toolbar > * { width: 100%; }
     .clientes-toolbar input { width: 100%; }
 }
+
+/* ---------- monitor grande (1600px+): conteúdo não estica demais e o texto cresce um pouco ---------- */
+@media (min-width: 1600px) {
+    html { font-size: 17px; }
+    .content-body { max-width: 1800px; margin-left: auto; margin-right: auto; }
+}
+@media (min-width: 2200px) {
+    html { font-size: 19px; }
+    .content-body { max-width: 2200px; }
+}

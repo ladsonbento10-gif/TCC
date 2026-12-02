@@ -65,7 +65,10 @@
 
                 if(!$stmt->fetchColumn()){
 
-                    $cargos = [1 => "Administrador", 2 => "Gerente", 3 => "Funcionário"];
+                    $cargos = [1 => "Administrador", 2 => "Gerente", 3 => "Funcionário",
+                               17 => "Subgerente", 18 => "Coordenador de Loja", 19 => "Auxiliar Financeiro", 20 => "Analista de RH",
+                               21 => "Padeiro", 22 => "Açougueiro", 23 => "Fiscal de Prevenção de Perdas", 24 => "Motorista de Entregas",
+                               25 => "Entregador", 26 => "Auxiliar de Atendimento ao Cliente"];
 
                     if(!isset($cargos[$cargo_id])){
                         echo "Cargo inválido!";

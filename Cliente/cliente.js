@@ -555,12 +555,12 @@
     function gerarPix(valor, pedidoId) {
         const c = estado.cat.config;
         const limpa = (s, n) => semAcento(s).toUpperCase().replace(/[^A-Z0-9 ]/g, "").trim().slice(0, n) || "NAO INFORMADO";
-        const chave = c.pix_chave || "demonstracao@klpnunes.com.br";
+        const chave = c.pix_chave || "+5548991365512"; // chave PIX da loja (telefone, formato +55 DDD número)
         const conta = campoEmv("00", "br.gov.bcb.pix") + campoEmv("01", chave);
-        const base = campoEmv("00", "01") + campoEmv("01", "12") + campoEmv("26", conta) + campoEmv("52", "0000") + campoEmv("53", "986")
+        const base = campoEmv("00", "01") + campoEmv("01", "11") + campoEmv("26", conta) + campoEmv("52", "0000") + campoEmv("53", "986")
             + campoEmv("54", valor.toFixed(2)) + campoEmv("58", "BR") + campoEmv("59", limpa(c.pix_nome, 25)) + campoEmv("60", limpa(c.pix_cidade, 15))
             + campoEmv("62", campoEmv("05", "KLP" + pedidoId)) + "6304";
-        return { codigo: base + crc16(base), demonstracao: !c.pix_chave };
+        return { codigo: base + crc16(base), demonstracao: false };
     }
     function linhaBoleto(p) {
         const pad = (n, t) => String(n).padStart(t, "0");
@@ -686,7 +686,7 @@
               <form data-form="dados" novalidate><div class="campos">
                 <label class="campo c6">Nome <input type="text" name="nome" value="${esc(u.nome)}" maxlength="100" required></label>
                 <label class="campo c6">E-mail <input type="email" name="email" value="${esc(u.email)}" maxlength="100" required></label>
-                <label class="campo c3">CPF <input type="text" value="${esc(u.cpf)}" disabled></label>
+                <label class="campo c3">CPF <input type="text" value="${esc(window.formatarCpf ? window.formatarCpf(u.cpf) : u.cpf)}" disabled></label>
                 <label class="campo c3">Telefone <input type="text" value="${esc(u.telefone || "")}" disabled></label></div>
                 <p class="msg-form" id="msgDados" role="alert"></p><button class="btn-pri" type="submit" style="width:auto;padding:11px 28px">Salvar dados</button></form></section>
             <section class="caixa"><h2>Endereço cadastrado</h2>

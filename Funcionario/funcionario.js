@@ -57,7 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
             $("tabela-funcionarios").innerHTML = `<tr><td colspan="8" class="tabela-vazia erro-txt">${esc(e.message)}</td></tr>`;
         }
     }
-
     // ----- modal -----
     const modal = $("modalFuncionario");
     const form = $("formFuncionario");

@@ -53,7 +53,7 @@
             echo "<script>alert('❌ Usuário não encontrado!');history.back();</script>";
             exit();
         }
-    }catch(PDOException $e) {
+    }catch(PDOException $e){
         echo "Erro ao consultar o banco: " . $e->getMessage();
     }
 ?>

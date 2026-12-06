@@ -30,29 +30,27 @@ document.addEventListener("DOMContentLoaded", () => {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
+                plugins:{
+                    legend:{ display: false },
+                    tooltip:{
                         callbacks: {
-                            label: function(context) {
+                            label: function(context){
                                 return " Vendas: R$ " + context.parsed.y.toLocaleString("pt-BR");
                             }
                         }
                     }
                 },
-                scales: {
-                    y: {
+                scales:{
+                    y:{
                         beginAtZero: true,
-                        ticks: {
-                            callback: function(value) {
-                                return "R$ " + value.toLocaleString("pt-BR");
-                            },
-                            color: "#5a7a63",
+                        ticks:{
+                            callback: function(value) {return "R$ " + value.toLocaleString("pt-BR"); },
+                            color: "#5a7a63", 
                             font: { size: 11 }
                         },
                         grid: { color: "#edf7f0" }
                     },
-                    x: {
+                    x:{
                         ticks: { color: "#5a7a63", font: { size: 11 } },
                         grid: { display: false }
                     }

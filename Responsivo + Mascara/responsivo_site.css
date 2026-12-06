@@ -1,0 +1,118 @@
+html{ 
+    -webkit-text-size-adjust: 100%; 
+    text-size-adjust: 100%; 
+}
+body{ 
+    overflow-x: hidden; 
+}
+img, svg, video, canvas, iframe{ 
+    max-width: 100%; 
+    height: auto; 
+}
+input, select, textarea, button{ 
+    max-width: 100%; 
+}
+table{ 
+    max-width: 100%; 
+}
+p, td, th { 
+    overflow-wrap: break-word; 
+}
+body{ 
+    padding-left: env(safe-area-inset-left, 0px); 
+    padding-right: env(safe-area-inset-right, 0px); 
+}
+@media (max-width: 600px){
+    input, select, textarea{ 
+        font-size: 16px;
+    }              
+    button, .btn, [type=submit], select{ 
+        min-height: 44px; 
+    } 
+    .login-card, .card, .caixa{ 
+        padding-left: 18px; 
+        padding-right: 18px; 
+    }
+    .rodape-login{ 
+        flex-direction: column; 
+        align-items: center; 
+        gap: 6px; 
+        text-align: center; 
+        padding: 14px 12px; }
+    header{ 
+        flex-wrap: wrap; 
+        text-align: center; 
+    }
+    .topo{ 
+        font-size: .95rem; 
+        padding: 12px 10px; 
+    }
+}
+@media (max-width: 360px) {
+    .login-card { padding: 20px 14px; }
+    .topo { font-size: .85rem; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+    body, .container, .pagina-login{
+         min-height: auto; }
+    .pagina-login { 
+        padding-top: 12px;
+        padding-bottom: 12px; 
+    }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+    .painel-esquerdo{ 
+        display: none; 
+    }
+    .painel-direito{ 
+        width: 100%; 
+        padding: 40px 6vw; 
+        justify-content: center; 
+    }
+    .form-wrapper{ 
+        max-width: 720px; 
+        margin-left: auto; 
+        margin-right: auto; 
+    }
+    .grid-3{ 
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .grade{ 
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+    }
+    .checkout{ 
+        grid-template-columns: 1fr; 
+    }
+    .resum{ 
+        position: static; 
+    }
+    main, .deps-inner, .rodape-inner{ 
+        padding-left: 20px; 
+        padding-right: 20px; 
+    }
+}
+@media (min-width: 1600px){
+    html{ 
+        font-size: 17px; 
+    }
+    main, .deps-inner, .rodape-inner{ 
+        max-width: 1560px; 
+    }
+    .grade { 
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
+    }
+    .form-wrapper { 
+        max-width: 640px; 
+    }
+    .login-card{ 
+        max-width: 480px; 
+    }
+}
+@media (min-width: 2200px){
+    html { 
+        font-size: 19px; 
+    }
+    main, .deps-inner, .rodape-inner{ 
+        max-width: 1920px; 
+ }
+}

@@ -247,7 +247,7 @@
                 $stmt->execute([":cliente_id" => $cliente_id, ":dd_fone" => $dd_fone, ":numero_fone" => $numero_fone ]);
                 }
             }
-
+        
         // Insere Endereço
                 $sql = "INSERT INTO endereco_cliente (rua, numero, complemento, cep, bairro_id, cliente_id) VALUES (:rua, :numero, :complemento, :cep, :bairro, :cliente)";
 

@@ -10,7 +10,7 @@
 // ATENÇÃO: no banco, apagar marca/categoria/produto apaga em cascata (ON DELETE CASCADE) os produtos e as
 // vendas ligados a ele. Por isso a exclusão aqui é BLOQUEADA quando existe algo ligado (use "desativar").
 include("../conexao_tcc.php");
-include("../config_loja.php");
+include("../Configuracao/config_loja.php");
 include("../Administrador/controle_acesso.php");
 exigir_admin();
 

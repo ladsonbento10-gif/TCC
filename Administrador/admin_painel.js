@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + ", " + hora;
     }
 
-    // ---------- Painel em tempo real ----------
+    //  Painel em tempo real 
     let limiteBaixo = 10;
 
     function statusEstoque(qtd) {

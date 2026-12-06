@@ -27,5 +27,6 @@
         document.querySelectorAll('input[name="cpf"]').forEach(function (c) { ligar(c, false); });
         document.querySelectorAll('input[name="cpf_gmail"]').forEach(function (c) { ligar(c, true); });
     }
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
-})();
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();}
+    )
+();

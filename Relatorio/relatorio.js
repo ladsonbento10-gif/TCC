@@ -1,5 +1,3 @@
-// relatorio.js - relatórios de vendas com dados do banco (relatorio.php).
-// O menu lateral fica em ../Administrador/admin_menu.js
 document.addEventListener("DOMContentLoaded", () => {
     const $ = (id) => document.getElementById(id);
     const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -68,8 +66,6 @@ document.addEventListener("DOMContentLoaded", () => {
             <td>${p.status_envio ? `<select class="sel-status" data-campo="status_envio" aria-label="Entrega do pedido ${p.id}">${opcoes(j.status_envio, p.status_envio)}</select>` : "—"}</td>
             <td>${esc(p.codigo_rastreio || "—")}</td></tr>`);
     }
-
-    // mudar status de um pedido
     $("tbPedidos").addEventListener("change", async (e) => {
         const sel = e.target.closest("select[data-campo]");
         if (!sel) return;

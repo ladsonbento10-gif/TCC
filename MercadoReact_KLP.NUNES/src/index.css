@@ -45,57 +45,87 @@ button, input{
   .emoji-float { font-size: 30px; }
 }
 
-/* =====================================================================
-   RESPONSIVIDADE — celular, tablet, notebook e desktop
+/* RESPONSIVIDADE — celular, tablet, notebook e desktop
    (os estilos do App.tsx são inline, por isso as regras abaixo usam
-   classes + !important só onde precisam vencer o estilo inline)
-   ===================================================================== */
+   classes + !important só onde precisam vencer o estilo inline) */
 
-/* evita o texto "crescer" sozinho ao girar o celular */
-html{ -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-
-/* altura da tela: 100vh de reserva + 100dvh (altura real, sem a barra do navegador do celular) */
-.pagina{ min-height: 100vh; min-height: 100dvh; }
-
-/* telas grandes: o cartão não estica demais */
+/* Evita o texto "crescer" sozinho ao girar o celular */
+html{ 
+  -webkit-text-size-adjust: 100%; 
+  text-size-adjust: 100%; 
+}
+/* Altura da tela: 100vh de reserva + 100dvh (altura real, sem a barra do navegador do celular) */
+.pagina{ 
+  min-height: 100vh; 
+  min-height: 100dvh; 
+}
+/* Telas grandes: o cartão não estica demais */
 @media (min-width: 1600px){
-  .cartao{ max-width: 520px !important; }
+  .cartao{ 
+    max-width: 520px !important; 
+  }
 }
-
-/* celular: cartões com menos margem interna para o formulário caber */
+/* Celular: cartões com menos margem interna para o formulário caber */
 @media (max-width: 480px){
-  .cartao{ padding: 28px 20px !important; border-radius: 22px !important; }
-  main{ padding: 20px 12px !important; }
-  footer{ font-size: 12px !important; }
+  .cartao{ 
+    padding: 28px 20px !important; 
+    border-radius: 22px !important; 
+  }
+  main{ 
+    padding: 20px 12px !important; 
+  }
+  footer{ 
+    font-size: 12px !important; 
+  }
 }
-
 /* CPF + telefone: lado a lado no tablet/notebook, um embaixo do outro no celular */
 @media (max-width: 480px){
-  .linha-campos{ flex-direction: column !important; gap: 14px !important; }
+  .linha-campos{ 
+    flex-direction: column !important;
+     gap: 14px !important; 
+    }
 }
-
-/* cabeçalho: o botão "voltar" não pode ficar por cima do título */
+/* Cabeçalho: o botão "voltar" não pode ficar por cima do título */
 @media (max-width: 700px){
-  .com-voltar{ padding-left: 52px !important; padding-right: 12px !important; }
-  .voltar-btn{ left: 6px !important; min-width: 44px; min-height: 44px; font-size: 22px !important; }
-  .com-voltar .emoji-logo{ display: none; }   /* ganha espaço para o título */
+  .com-voltar{ 
+    padding-left: 52px !important; 
+    padding-right: 12px !important; 
+  }
+  .voltar-btn{ 
+    left: 6px !important; 
+    min-width: 44px; 
+    min-height: 44px; 
+    font-size: 22px !important; 
+  }
+  .com-voltar .emoji-logo{ 
+    display: none; 
+  }
 }
-
-/* campos com 16px (o iPhone dá zoom ao tocar em campo menor) e botões fáceis de tocar */
+/* Campos com 16px (o iPhone dá zoom ao tocar em campo menor) e botões fáceis de tocar */
 @media (max-width: 600px){
-  input, select, textarea{ font-size: 16px !important; }
-  button{ min-height: 44px; }
+  input, select, textarea{ 
+    font-size: 16px !important; 
+  }
+  button{ 
+    min-height: 44px; 
+  }
 }
-
 /* celular deitado (pouca altura): menos espaço vertical */
 @media (max-height: 480px) and (orientation: landscape){
-  main{ padding: 14px 20px !important; align-items: flex-start !important; }
-  .cartao{ padding: 22px 28px !important; }
+  main{ 
+    padding: 14px 20px !important; 
+    align-items: flex-start !important; 
+  }
+  .cartao{ 
+    padding: 22px 28px !important; 
+  }
 }
-
-/* quem prefere menos movimento: para as frutinhas flutuantes e as transições */
+/* Quem prefere menos movimento: para as frutinhas flutuantes e as transições */
 @media (prefers-reduced-motion: reduce){
-  .emoji-float{ animation: none; }
-  *{ transition: none !important; }
+  .emoji-float{ 
+    animation: none; 
+  }
+  *{ 
+    transition: none !important; 
+  }
 }
-

@@ -30,3 +30,44 @@
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();}
     )
 ();
+
+function formatarCpf(valor) {
+    let cpf = valor.replace(/\D/g, '').slice(0, 11);
+
+    cpf = cpf.replace(/(\d{3})(\d)/, '$1.$2');
+    cpf = cpf.replace(/(\d{3})(\d)/, '$1.$2');
+    cpf = cpf.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+
+    return cpf;
+}
+
+function formatarTelefone(valor) {
+    let telefone = valor.replace(/\D/g, '').slice(0, 11);
+
+    if (telefone.length <= 10) {
+        telefone = telefone.replace(/(\d{2})(\d)/, '($1) $2');
+        telefone = telefone.replace(/(\d{4})(\d)/, '$1-$2');
+    } else {
+        telefone = telefone.replace(/(\d{2})(\d)/, '($1) $2');
+        telefone = telefone.replace(/(\d{5})(\d)/, '$1-$2');
+    }
+
+    return telefone;
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const campoCpf = document.querySelector('#cpf');
+    const campoTelefone = document.querySelector('#telefone');
+
+    if (campoCpf) {
+        campoCpf.addEventListener('input', function () {
+            this.value = formatarCpf(this.value);
+        });
+    }
+
+    if (campoTelefone) {
+        campoTelefone.addEventListener('input', function () {
+            this.value = formatarTelefone(this.value);
+        });
+    }
+});
